@@ -1,49 +1,184 @@
 
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
 body {
-    background-color: #70c5ce;
-    font-family: Arial;
-    text-align: center;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+.background {
+    min-height: 100vh;
+    background: linear-gradient(180deg, #111b55, #315fc5, #65c9df);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
 }
 
 .game {
-    margin: 30px auto;
+    width: 390px;
+    max-width: 95%;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.logo {
+    color: white;
+    font-size: 42px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    text-shadow: 0 5px 20px #0005;
+}
+
+.logo span {
+    color: #ffcf40;
+}
+
+.subtitle {
+    color: #c6eaff;
+    font-size: 11px;
+    letter-spacing: 5px;
+    margin-top: 8px;
+    margin-bottom: 25px;
+}
+
+.score-box {
+    background: #ffffff25;
+    backdrop-filter: blur(10px);
+    border: 1px solid #ffffff50;
+    border-radius: 18px;
+    padding: 12px;
+    width: 130px;
+    margin: 0 auto 15px;
+    color: white;
+}
+
+.score-box span {
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.score-box h2 {
+    font-size: 35px;
+    color: #ffdc55;
 }
 
 .game-area {
-    width: 300px;
+    width: 100%;
     height: 350px;
-    background-color: #b5edfa;
-    margin: 20px auto;
+    background: linear-gradient(180deg, #70d9ef, #b5efff);
+    border: 5px solid #ffffff90;
+    border-radius: 25px;
     position: relative;
     overflow: hidden;
-    border: 3px solid white;
+    box-shadow: 0 15px 40px #071a5570;
 }
 
 .bird {
-    font-size: 30px;
+    font-size: 38px;
     position: absolute;
     top: 100px;
     left: 55px;
-    z-index: 2;
+    z-index: 5;
+    transition: transform 0.1s;
+    filter: drop-shadow(0 5px 5px #0004);
 }
 
 .pipe {
     position: absolute;
     width: 50px;
-    background-color: green;
-    border: 2px solid darkgreen;
+    background: linear-gradient(90deg, #078b48, #39e68b, #078b48);
+    border: 3px solid #056d3a;
+    border-radius: 8px;
+    z-index: 3;
+    box-shadow: 0 5px 12px #0003;
+}
+
+#message {
+    color: white;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin: 15px 0;
+    text-shadow: 0 2px 8px #0005;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
 }
 
 button {
-    padding: 12px 20px;
-    background-color: orange;
     border: none;
-    border-radius: 8px;
+    border-radius: 30px;
+    padding: 14px 22px;
+    background: linear-gradient(135deg, #ffdf55, #ff9d27);
+    color: #29305c;
+    font-weight: 900;
     cursor: pointer;
-    font-size: 16px;
-    margin: 5px;
+    box-shadow: 0 5px 15px #0003;
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px #0004;
+}
+
+.fly-btn {
+    background: linear-gradient(135deg, #55f0b0, #14b978);
 }
 
 #restartBtn {
     display: none;
+}
+
+.hint {
+    color: #d5edff;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-top: 20px;
+}
+
+.cloud {
+    position: absolute;
+    width: 130px;
+    height: 45px;
+    background: #ffffff30;
+    border-radius: 50px;
+    filter: blur(2px);
+}
+
+.cloud1 {
+    top: 15%;
+    left: 8%;
+}
+
+.cloud2 {
+    top: 30%;
+    right: 8%;
+    transform: scale(1.4);
+}
+
+.cloud3 {
+    bottom: 15%;
+    left: 15%;
+    transform: scale(0.8);
+}
+
+@media (max-width: 450px) {
+    .logo {
+        font-size: 34px;
+    }
+
+    .game-area {
+        height: 320px;
+    }
 }

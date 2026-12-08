@@ -20,9 +20,10 @@ function startGame() {
     if (playing) return;
 
     playing = true;
+
     document.getElementById("startBtn").style.display = "none";
     document.getElementById("restartBtn").style.display = "none";
-    document.getElementById("message").textContent = "Гра почалася!";
+    document.getElementById("message").textContent = "GOOD LUCK!";
 
     gameInterval = setInterval(updateGame, 20);
     pipeInterval = setInterval(createPipe, 1500);
@@ -34,13 +35,13 @@ function createPipe() {
     let topPipe = document.createElement("div");
     topPipe.className = "pipe";
     topPipe.style.height = topHeight + "px";
-    topPipe.style.top = "0px";
+    topPipe.style.top = "0";
     topPipe.style.left = "300px";
 
     let bottomPipe = document.createElement("div");
     bottomPipe.className = "pipe";
     bottomPipe.style.height = (350 - topHeight - 110) + "px";
-    bottomPipe.style.bottom = "0px";
+    bottomPipe.style.bottom = "0";
     bottomPipe.style.left = "300px";
 
     gameArea.appendChild(topPipe);
@@ -104,7 +105,7 @@ function endGame() {
     clearInterval(gameInterval);
     clearInterval(pipeInterval);
 
-    document.getElementById("message").textContent = "Game Over!";
+    document.getElementById("message").textContent = "GAME OVER!";
     document.getElementById("restartBtn").style.display = "inline-block";
 }
 
@@ -122,8 +123,7 @@ function restartGame() {
     position = 100;
     velocity = 0;
 
-    document.getElementById("score").textContent = score;
-    document.getElementById("message").textContent = "Гра почалася!";
+    document.getElementById("score").textContent = 0;
     bird.style.top = position + "px";
 
     playing = false;
