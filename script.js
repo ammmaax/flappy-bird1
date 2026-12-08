@@ -1,27 +1,28 @@
 
 let score = 0;
-let position = 0;
+let position = 100;
 
 function fly() {
-    const bird = document.getElementById("bird");
+    position -= 40;
 
-    position -= 50;
-    bird.style.transform = `translateY(${position}px)`;
+    if (position < 0) {
+        position = 0;
+    }
+
+    document.getElementById("bird").style.top = position + "px";
 
     score++;
     document.getElementById("score").textContent = score;
-
-    setTimeout(function() {
-        position += 50;
-        bird.style.transform = `translateY(${position}px)`;
-    }, 300);
 }
 
 function fall() {
-    const bird = document.getElementById("bird");
-
     position += 5;
-    bird.style.transform = `translateY(${position}px)`;
+
+    if (position > 300) {
+        position = 300;
+    }
+
+    document.getElementById("bird").style.top = position + "px";
 }
 
-setInterval(fall, 500);
+setInterval(fall, 100);
