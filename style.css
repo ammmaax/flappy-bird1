@@ -1,0 +1,25 @@
+
+body {
+    background-color: #70c5ce;
+    font-family: Arial;
+    text-align: center;
+}
+
+.game {
+    margin: 100px auto;
+}
+
+.bird {
+    font-size: 60px;
+    margin: 50px;
+    transition: transform 0.2s;
+}
+
+button {
+    padding: 12px 25px;
+    background-color: orange;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 18px;
+}
